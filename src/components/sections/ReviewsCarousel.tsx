@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { Info, Star } from "lucide-react";
-import { type PatientTestimonial } from "@/data/clinic";
+import { Info, Quote, Star } from "lucide-react";
+import { CLINIC, type PatientTestimonial } from "@/data/clinic";
 import { cn } from "@/lib/utils";
 
 interface ReviewsCarouselProps {
@@ -101,6 +101,7 @@ export function ReviewsCarousel({
   const renderCard = (review: PatientTestimonial, key: string, isClone: boolean) => {
     const stars = Math.max(1, Math.min(5, Math.round(review.rating)));
     const initial = review.patientName.trim().charAt(0).toUpperCase() || "P";
+    const isLong = review.quote.length > 180;
 
     return (
       <article
@@ -137,11 +138,40 @@ export function ReviewsCarousel({
           </div>
         </div>
 
-        <blockquote className="mt-4 flex-1 text-[14.5px] leading-relaxed text-ink-secondary line-clamp-6">
-          &ldquo;{review.quote}&rdquo;
-        </blockquote>
+        <div className="mt-4 flex flex-1 flex-col justify-between">
+          <div>
+            <Quote
+              className="mb-2 h-5 w-5 text-cyan-400/70"
+              aria-hidden="true"
+            />
+            <blockquote
+              className={cn(
+                "leading-relaxed text-ink-secondary line-clamp-4",
+                review.quote.length < 75 ? "text-[16px] font-medium text-navy-900" : "text-[14.5px]"
+              )}
+            >
+              &ldquo;{review.quote}&rdquo;
+            </blockquote>
+          </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/80 pt-4">
+          {isLong ? (
+            <a
+              href={CLINIC.google.businessProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isClone ? -1 : undefined}
+              className="mt-3 inline-flex text-xs font-semibold text-teal-700 hover:text-navy-950"
+            >
+              Read full review on Google &rarr;
+            </a>
+          ) : (
+            <p className="mt-3 text-xs font-medium text-teal-700/90">
+              Verified 5.0&#9733; Google review
+            </p>
+          )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/80 pt-4">
           <div className="flex min-w-0 items-center gap-3">
             <span
               aria-hidden="true"
