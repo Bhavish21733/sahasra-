@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -10,16 +10,18 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { CLINIC, SITE_URL } from "@/data/clinic";
 import { buildDentistSchema, buildWebsiteSchema } from "@/lib/schema";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-inter",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const plusJakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-variable.woff2",
+  weight: "200 800",
+  style: "normal",
   display: "swap",
   variable: "--font-plus-jakarta",
 });
