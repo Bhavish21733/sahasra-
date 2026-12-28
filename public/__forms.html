@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Appointment Enquiry Form Definition</title>
+  </head>
+  <body>
+    <!--
+      Static form definition for Netlify Forms detection with Next.js App Router.
+      Keep field names strictly synchronized with src/components/forms/AppointmentForm.tsx.
+    -->
+    <form
+      name="appointment-enquiry"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="appointment-enquiry" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="patientName" />
+      <input type="tel" name="phone" />
+      <input type="date" name="preferredDate" />
+      <input type="text" name="serviceOfInterest" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
