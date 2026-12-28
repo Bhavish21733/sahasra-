@@ -177,7 +177,7 @@ export function ReviewsCarousel({
                 </div>
               </div>
 
-              <blockquote className="mt-4 flex-1 text-[14.5px] leading-relaxed text-ink-secondary">
+              <blockquote className="mt-4 flex-1 text-[14.5px] leading-relaxed text-ink-secondary line-clamp-6">
                 &ldquo;{review.quote}&rdquo;
               </blockquote>
 

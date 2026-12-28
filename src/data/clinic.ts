@@ -129,7 +129,7 @@ export const CLINIC = {
    * Toggle to `false` to hide sample Google review preview cards before live launch.
    * Verified reviews added to `CLINIC.testimonials` automatically replace samples.
    */
-  showSampleReviewsPreview: true,
+  showSampleReviewsPreview: false,
 
   /**
    * Populate only with verified dentist details approved for public display.
@@ -138,10 +138,44 @@ export const CLINIC = {
   dentists: [] as DentistProfile[],
 
   /**
-   * Populate only with genuine patient testimonials authorized for publication.
-   * Never invent reviews or aggregate ratings.
+   * Real publicly posted Google Reviews for Sahasra Multi Speciality Dental Clinic.
+   * Copied verbatim from Google Business Profile (5.0★ · 3 Google reviews).
    */
-  testimonials: [] as PatientTestimonial[],
+  testimonials: [
+    {
+      id: "gbp-review-atchutha-rao",
+      patientName: "Atchutha Rao",
+      rating: 5,
+      treatmentContext: "Google Review · Verified",
+      quote:
+        "I honestly recommend this clinic to everyone with my 100% guarantee and trust. Dr Harika is an amazing Doctor who listens to the patient’s concerns and complaints. She treats her patient’s with care and compassion. Dr Sai’s experience is a blessing to all of us, as he is well trained and very well expert in doing all the dental procedures painless and with 100% excellent results. The ambience of the clinic is serene and peaceful. On top of that, all treatments and procedures are at affordable prices only. Honestly by profession I am a doctor (Gen Med) but I can entrust my care to them with no doubt at all. Therefore I personally recommend SAHASRA dental clinic for their dental issues and treatments.",
+      date: "a month ago",
+      source: "Google",
+      authorizedAndVerified: true,
+    },
+    {
+      id: "gbp-review-rajendra-naidu",
+      patientName: "Rajendra Naidu",
+      rating: 5,
+      treatmentContext: "Google Review · Verified",
+      quote:
+        "I visited sahasra dental recently and got my root canal treatment done, the procedure was painless and the doctors and staff were patient friendly, I strongly suggest to visit Sahasra dental",
+      date: "a month ago",
+      source: "Google",
+      authorizedAndVerified: true,
+    },
+    {
+      id: "gbp-review-vinay-k",
+      patientName: "Vinay K",
+      rating: 5,
+      treatmentContext: "Local Guide · Google Review",
+      quote:
+        "Very good clinic providing best possible dental treatment.",
+      date: "2 months ago",
+      source: "Google",
+      authorizedAndVerified: true,
+    },
+  ] as PatientTestimonial[],
 
   /**
    * Populate only with equipment, sterilization standards, or facilities
@@ -320,80 +354,7 @@ export function getVerifiedDentists(): DentistProfile[] {
  * and `CLINIC.showSampleReviewsPreview` is true. Replace with real Google reviews
  * before publishing live — none of these are included in JSON-LD schema.
  */
-export const SAMPLE_GOOGLE_REVIEWS: PatientTestimonial[] = [
-  {
-    id: "sample-review-1",
-    patientName: "Ravi Teja K.",
-    rating: 5,
-    treatmentContext: "Routine Check-up",
-    quote:
-      "Clear explanation of every step before starting, a spotless consultation room, and a calm experience throughout the visit. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-  {
-    id: "sample-review-2",
-    patientName: "Sravani M.",
-    rating: 5,
-    treatmentContext: "Cleaning & Scaling",
-    quote:
-      "Polite staff, smooth appointment coordination over phone, and helpful home-care guidance after the cleaning session. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-  {
-    id: "sample-review-3",
-    patientName: "Prasad V.",
-    rating: 5,
-    treatmentContext: "Dental Consultation",
-    quote:
-      "Easy to find in Siriyalapeta and very patient when answering questions about treatment options and follow-up visits. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-  {
-    id: "sample-review-4",
-    patientName: "Lakshmi Narayana",
-    rating: 5,
-    treatmentContext: "Family Dental Care",
-    quote:
-      "Comfortable environment for the whole family with unhurried consultations and transparent discussion of next steps. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-  {
-    id: "sample-review-5",
-    patientName: "Divya P.",
-    rating: 5,
-    treatmentContext: "Restorative Visit",
-    quote:
-      "Felt listened to from arrival to checkout, with clear instructions shared for post-visit care at home. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-  {
-    id: "sample-review-6",
-    patientName: "Kiran Kumar S.",
-    rating: 5,
-    treatmentContext: "Follow-up Visit",
-    quote:
-      "Clean, well-organized clinic space and straightforward phone booking for follow-up dental checks. Sample layout — replace with verified Google review.",
-    date: "Sample Preview",
-    source: "Google",
-    authorizedAndVerified: false,
-    isSamplePreview: true,
-  },
-];
+export const SAMPLE_GOOGLE_REVIEWS: PatientTestimonial[] = [];
 
 export function getAuthorizedTestimonials(): PatientTestimonial[] {
   return CLINIC.testimonials.filter((t) => t.authorizedAndVerified);

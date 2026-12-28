@@ -102,9 +102,8 @@ const THREE_STEPS = [
 export default function HomePage() {
   const allServices = getVisibleServices();
   const latestBlogs = getLatestBlogs(3);
-  const { images: galleryItems, showingSamples: galleryShowingSamples } =
-    getDisplayGalleryImages();
-  const galleryStrip = galleryItems.slice(0, 4);
+  const { images: galleryItems } = getDisplayGalleryImages();
+  const galleryCollage = galleryItems.slice(0, 5);
   const { items: reviewItems, showingSamples: reviewsShowingSamples } =
     getDisplayTestimonials();
   const verifiedDentists = getVerifiedDentists();
@@ -501,11 +500,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. A LOOK INSIDE OUR CLINIC — Reference 1/2 4-image horizontal showcase */}
-      {galleryStrip.length > 0 && (
+      {/* 7. A LOOK INSIDE OUR CLINIC — Pure photo collage (desktop + mobile, zero text/names) */}
+      {galleryCollage.length >= 5 && (
         <section aria-labelledby="gallery-preview-heading" className="bg-white py-14 sm:py-18">
           <div className="container-page">
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">
                   Our Clinic
@@ -516,11 +515,6 @@ export default function HomePage() {
                 >
                   A Look Inside Our Clinic
                 </h2>
-                <p className="mt-1.5 text-sm text-ink-secondary">
-                  {galleryShowingSamples
-                    ? "Preview imagery demonstrating the gallery layout — genuine clinic photos will replace these upon owner approval."
-                    : "Explore our verified reception, consultation, and treatment spaces in Vizianagaram."}
-                </p>
               </div>
               <Link
                 href="/gallery"
@@ -531,34 +525,35 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {galleryStrip.map((photo) => (
+            {/* Identical asymmetrical bento collage on BOTH mobile and desktop — zero text or labels */}
+            <div className="grid h-[250px] grid-cols-12 grid-rows-2 gap-2 sm:h-[360px] sm:gap-3.5 lg:h-[460px] lg:gap-4">
+              <Link
+                href="/gallery"
+                aria-label="View clinic gallery"
+                className="group relative col-span-6 row-span-2 overflow-hidden rounded-2xl bg-surface-subtle sm:rounded-3xl"
+              >
+                <Image
+                  src={galleryCollage[0].src}
+                  alt={galleryCollage[0].alt}
+                  fill
+                  sizes="(max-width: 639px) 50vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </Link>
+              {galleryCollage.slice(1, 5).map((photo) => (
                 <Link
                   key={photo.id}
                   href="/gallery"
-                  className="group overflow-hidden rounded-2xl border border-border bg-white shadow-[0_6px_20px_-14px_rgba(7,36,72,0.16)]"
+                  aria-label="View clinic gallery"
+                  className="group relative col-span-3 row-span-1 overflow-hidden rounded-xl bg-surface-subtle sm:rounded-2xl lg:rounded-3xl"
                 >
-                  <figure>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <figcaption className="flex items-center justify-between gap-2 px-4 py-3">
-                      <span className="truncate text-sm font-bold text-navy-950 group-hover:text-teal-700">
-                        {photo.title}
-                      </span>
-                      {photo.isSampleShowcase && (
-                        <span className="shrink-0 rounded-full bg-surface-subtle px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-muted ring-1 ring-border">
-                          Preview
-                        </span>
-                      )}
-                    </figcaption>
-                  </figure>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 639px) 25vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
                 </Link>
               ))}
             </div>
