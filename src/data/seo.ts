@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CLINIC, SITE_URL } from "./clinic";
+import { MAINTENANCE_CONTACT, MAINTENANCE_MODE } from "@/lib/maintenance";
 
 export interface PageSeoConfig {
   path: string;
@@ -94,6 +95,19 @@ export function buildPageMetadata(config: {
   const ogImageUrl = config.imagePath
     ? `${SITE_URL}${config.imagePath}`
     : `${SITE_URL}/opengraph-image`;
+
+  if (MAINTENANCE_MODE) {
+    return {
+      title: {
+        absolute: `Under Maintenance | ${CLINIC.name}`,
+      },
+      description: `${CLINIC.name} website is currently under maintenance. Please contact ${MAINTENANCE_CONTACT.phoneDisplay} or visit ${MAINTENANCE_CONTACT.agencyLabel}.`,
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
 
   return {
     title: {
